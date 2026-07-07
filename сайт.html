@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Андрей — Консультант по банковским продуктам</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050506;
+            --surface: rgba(255, 255, 255, 0.04);
+            --surface-2: rgba(255, 255, 255, 0.06);
+            --stroke: rgba(255, 255, 255, 0.09);
+            --stroke-strong: rgba(255, 255, 255, 0.16);
+            --text: #f4f4f6;
+            --muted: #9a9aa4;
+            --muted-2: #6c6c76;
+            --white: #fff;
+            --neon: #7dd3fc;
+            --radius: 22px;
+            --radius-sm: 14px;
+            --maxw: 1180px;
+            --ease: cubic-bezier(0.16, 1, 0.3, 1);
+            --font: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font);
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Фоновые шары */
+        .orbs-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.35;
+            will-change: transform;
+        }
+
+        .orb.a {
+            width: 620px;
+            height: 620px;
+            background: radial-gradient(circle, rgba(100, 180, 255, 0.55) 0%, rgba(60, 120, 220, 0.2) 50%, transparent 70%);
+            top: -15%;
+            left: -10%;
+            animation: float1 18s ease-in-out infinite;
+        }
+
+        .orb.b {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(160, 120, 255, 0.5) 0%, rgba(100, 60, 200, 0.2) 50%, transparent 70%);
+            top: 40%;
+            right: -12%;
+            animation: float2 22s ease-in-out infinite;
+        }
+
+        .orb.c {
+            width: 380px;
+            height: 380px;
+            background: radial-gradient(circle, rgba(255, 140, 100, 0.45) 0%, rgba(200, 80, 50, 0.18) 50%, transparent 70%);
+            bottom: -10%;
+            left: 30%;
+            animation: float1 20s ease-in-out infinite reverse;
+        }
+
+        @keyframes float1 {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(50px, -50px) scale(1.06);
+            }
+            50% {
+                transform: translate(-30px, 30px) scale(0.94);
+            }
+            75% {
+                transform: translate(-60px, -20px) scale(1.03);
+            }
+        }
+
+        @keyframes float2 {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            33% {
+                transform: translate(-40px, -60px) scale(1.05);
+            }
+            66% {
+                transform: translate(50px, 40px) scale(0.93);
+            }
+        }
+
+        /* Основной контент */
+        .main-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Навигация */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 16px 24px;
+            transition: all 0.35s var(--ease);
+            background: transparent;
+        }
+
+        .nav.scrolled {
+            background: rgba(5, 5, 6, 0.75);
+            backdrop-filter: blur(22px) saturate(150%);
+            -webkit-backdrop-filter: blur(22px) saturate(150%);
+            border-bottom: 1px solid var(--stroke);
+            padding: 10px 24px;
+        }
+
+        .nav-inner {
+            max-width: var(--maxw);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--white);
+            flex-shrink: 0;
+        }
+
+        .nav-logo {
+            width: 38px;
+            height: 38px;
+            background: var(--white);
+            color: #050506;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 19px;
+            letter-spacing: -0.5px;
+            flex-shrink: 0;
+        }
+
+        .nav-brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.15;
+        }
+        .nav-brand-name {
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--white);
+            letter-spacing: -0.2px;
+        }
+        .nav-brand-sub {
+            font-weight: 400;
+            font-size: 11px;
+            color: var(--muted);
+            letter-spacing: 0.1px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.25s var(--ease);
+            letter-spacing: -0.1px;
+        }
+        .nav-links a:hover {
+            color: var(--white);
+        }
+
+        .nav-cta {
+            display: inline-flex;
+            align-items: center;
+            padding: 10px 20px;
+            background: var(--white);
+            color: #050506;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s var(--ease);
+            box-shadow: 0 2px 12px rgba(255, 255, 255, 0.15);
+            letter-spacing: -0.1px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(255, 255, 255, 0.25);
+            background: #f0f0f0;
+        }
+
+        /* Бургер */
+        .burger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+            padding: 8px;
+            background: none;
+            border: none;
+            width: 36px;
+            height: 28px;
+            justify-content: center;
+        }
+        .burger span {
+            display: block;
+            width: 26px;
+            height: 2px;
+            background: var(--white);
+            border-radius: 2px;
+            transition: all 0.3s var(--ease);
+            transform-origin: center;
+        }
+        .burger.active span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+        .burger.active span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+        .burger.active span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        /* Мобильное меню */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(5, 5, 6, 0.96);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            z-index: 999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 32px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s var(--ease);
+        }
+        .mobile-menu.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .mobile-menu a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            transition: color 0.25s;
+        }
+        .mobile-menu a:hover {
+            color: var(--neon);
+        }
+        .mobile-menu .nav-cta {
+            font-size: 16px;
+            padding: 14px 28px;
+            border-radius: 30px;
+        }
+
+        /* Секции */
+        section {
+            position: relative;
+            z-index: 1;
+            padding: 80px 24px;
+            max-width: var(--maxw);
+            margin: 0 auto;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 100px;
+            padding-bottom: 60px;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--surface);
+            border: 1px solid var(--stroke);
+            border-radius: 30px;
+            padding: 8px 18px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--muted);
+            letter-spacing: -0.1px;
+            animation: rise 0.7s var(--ease) 0.1s both;
+            margin-bottom: 28px;
+        }
+        .hero-badge .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(34, 197, 94, 0);
+            }
+        }
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 6.5vw, 64px);
+            font-weight: 800;
+            letter-spacing: -2px;
+            line-height: 1.08;
+            max-width: 750px;
+            animation: rise 0.7s var(--ease) 0.2s both;
+            background: linear-gradient(135deg, #ffffff 0%, #c8d6e5 40%, #7dd3fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+        .hero-sub {
+            font-size: 17px;
+            color: var(--muted);
+            max-width: 580px;
+            line-height: 1.55;
+            animation: rise 0.7s var(--ease) 0.3s both;
+            margin-bottom: 36px;
+            letter-spacing: -0.1px;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: rise 0.7s var(--ease) 0.4s both;
+            margin-bottom: 50px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 26px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 15px;
+            text-decoration: none;
+            cursor: pointer;
+            letter-spacing: -0.2px;
+            transition: all 0.3s var(--ease);
+            border: none;
+            font-family: var(--font);
+        }
+        .btn-primary {
+            background: var(--white);
+            color: #050506;
+            box-shadow: 0 4px 20px rgba(255, 255, 255, 0.2);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+            background: #e8e8e8;
+        }
+        .btn-ghost {
+            background: transparent;
+            color: var(--white);
+            border: 1px solid var(--stroke-strong);
+        }
+        .btn-ghost:hover {
+            border-color: var(--white);
+            background: rgba(255, 255, 255, 0.04);
+            transform: translateY(-3px);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: rise 0.7s var(--ease) 0.5s both;
+        }
+        .hero-stat {
+            text-align: center;
+        }
+        .hero-stat-val {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--white);
+        }
+        .hero-stat-label {
+            font-size: 12px;
+            color: var(--muted-2);
+            letter-spacing: 0.2px;
+            margin-top: 2px;
+        }
+
+        /* Бегущая строка */
+        .marquee-section {
+            padding: 30px 0;
+            max-width: 100%;
+            overflow: hidden;
+            border-top: 1px solid var(--stroke);
+            border-bottom: 1px solid var(--stroke);
+            background: var(--surface);
+        }
+        .marquee-track {
+            display: flex;
+            gap: 50px;
+            width: max-content;
+            animation: scroll 35s linear infinite;
+            user-select: none;
+        }
+        .marquee-track span {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--muted);
+            white-space: nowrap;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Заголовки секций */
+        .section-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--neon);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .section-title {
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 800;
+            letter-spacing: -1.2px;
+            line-height: 1.15;
+            margin-bottom: 16px;
+            color: var(--white);
+        }
+        .section-desc {
+            color: var(--muted);
+            font-size: 16px;
+            max-width: 550px;
+            line-height: 1.55;
+            letter-spacing: -0.1px;
+        }
+
+        /* About */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: stretch;
+        }
+        .about-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .about-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 20px;
+        }
+        .about-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 15px;
+            color: var(--muted);
+            letter-spacing: -0.1px;
+        }
+        .about-list .icon-check {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: rgba(125, 211, 252, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--neon);
+            font-size: 12px;
+            margin-top: 1px;
+        }
+        .about-right {
+            background: linear-gradient(145deg, rgba(125, 211, 252, 0.12) 0%, rgba(100, 160, 240, 0.06) 100%);
+            border: 1px solid var(--stroke-strong);
+            border-radius: var(--radius);
+            padding: 32px 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            backdrop-filter: blur(18px) saturate(150%);
+            -webkit-backdrop-filter: blur(18px) saturate(150%);
+        }
+        .about-right .tag {
+            display: inline-block;
+            background: rgba(125, 211, 252, 0.15);
+            color: var(--neon);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 20px;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            width: fit-content;
+        }
+        .about-right h3 {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 10px;
+            color: var(--white);
+        }
+        .about-right p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+        .about-right .price-big {
+            font-size: 38px;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            color: var(--white);
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+            margin-top: 40px;
+        }
+        .service-card {
+            background: var(--surface);
+            border: 1px solid var(--stroke);
+            border-radius: var(--radius);
+            padding: 28px 26px;
+            transition: all 0.4s var(--ease);
+            cursor: default;
+            backdrop-filter: blur(18px) saturate(150%);
+            -webkit-backdrop-filter: blur(18px) saturate(150%);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .service-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--stroke-strong);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            background: var(--surface-2);
+        }
+        .service-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(125, 211, 252, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        .service-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.4px;
+            color: var(--white);
+        }
+        .service-card p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .service-card ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 13px;
+            color: var(--muted-2);
+        }
+        .service-card ul li::before {
+            content: '• ';
+            color: var(--neon);
+        }
+        .service-price {
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--white);
+            letter-spacing: -0.3px;
+            margin-top: auto;
+            padding-top: 8px;
+            border-top: 1px solid var(--stroke);
+        }
+
+        /* Advantages */
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-top: 40px;
+        }
+        .adv-card {
+            background: var(--surface);
+            border: 1px solid var(--stroke);
+            border-radius: var(--radius);
+            padding: 26px 22px;
+            transition: all 0.35s var(--ease);
+            backdrop-filter: blur(18px) saturate(150%);
+            -webkit-backdrop-filter: blur(18px) saturate(150%);
+        }
+        .adv-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--stroke-strong);
+        }
+        .adv-num {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--neon);
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+        .adv-card h4 {
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            color: var(--white);
+            margin-bottom: 6px;
+        }
+        .adv-card p {
+            font-size: 13px;
+            color: var(--muted-2);
+            line-height: 1.45;
+        }
+
+        /* FAQ */
+        .faq-grid {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 40px;
+            align-items: start;
+            margin-top: 40px;
+        }
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .faq-item {
+            border: 1px solid var(--stroke);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            transition: all 0.3s var(--ease);
+            background: var(--surface);
+            backdrop-filter: blur(18px) saturate(150%);
+            -webkit-backdrop-filter: blur(18px) saturate(150%);
+        }
+        .faq-item:hover {
+            border-color: var(--stroke-strong);
+        }
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-family: var(--font);
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: -0.2px;
+            padding: 18px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-align: left;
+            gap: 16px;
+            transition: color 0.25s;
+        }
+        .faq-question:hover {
+            color: var(--neon);
+        }
+        .faq-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.3s var(--ease);
+            font-size: 16px;
+            color: var(--muted);
+            font-weight: 300;
+        }
+        .faq-item.open .faq-icon {
+            transform: rotate(45deg);
+            background: rgba(125, 211, 252, 0.15);
+            color: var(--neon);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.45s var(--ease), padding 0.45s var(--ease);
+            padding: 0 20px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.55;
+            letter-spacing: -0.1px;
+        }
+        .faq-item.open .faq-answer {
+            max-height: 200px;
+            padding: 0 20px 18px;
+        }
+        .faq-side-card {
+            background: var(--surface);
+            border: 1px solid var(--stroke-strong);
+            border-radius: var(--radius);
+            padding: 30px 26px;
+            text-align: center;
+            backdrop-filter: blur(18px) saturate(150%);
+            -webkit-backdrop-filter: blur(18px) saturate(150%);
+            position: sticky;
+            top: 100px;
+        }
+        .faq-side-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.4px;
+            margin-bottom: 10px;
+            color: var(--white);
+        }
+        .faq-side-card p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .faq-side-card .btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* CTA */
+        .cta-section {
+            text-align: center;
+            padding: 80px 24px;
+        }
+        .cta-section h2 {
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 800;
+            letter-spacing: -1.2px;
+            margin-bottom: 14px;
+            color: var(--white);
+        }
+        .cta-section p {
+            color: var(--muted);
+            max-width: 520px;
+            margin: 0 auto 28px;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        .footer {
+            border-top: 1px solid var(--stroke);
+            padding: 50px 24px 30px;
+            max-width: var(--maxw);
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .footer-brand .name {
+            font-weight: 700;
+            font-size: 17px;
+            color: var(--white);
+            letter-spacing: -0.3px;
+        }
+        .footer-brand .role {
+            color: var(--muted-2);
+            font-size: 13px;
+        }
+        .footer-col h4 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--muted-2);
+            margin-bottom: 14px;
+            font-weight: 600;
+        }
+        .footer-col a {
+            display: block;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 8px;
+            transition: color 0.25s;
+            letter-spacing: -0.1px;
+        }
+        .footer-col a:hover {
+            color: var(--white);
+        }
+        .footer-bottom {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--stroke);
+            color: var(--muted-2);
+            font-size: 12px;
+            letter-spacing: 0.2px;
+            text-align: center;
+        }
+
+        /* Reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 {
+            transition-delay: 0.1s;
+        }
+        .reveal-delay-2 {
+            transition-delay: 0.2s;
+        }
+        .reveal-delay-3 {
+            transition-delay: 0.3s;
+        }
+        .reveal-delay-4 {
+            transition-delay: 0.4s;
+        }
+
+        /* Адаптив */
+        @media (max-width: 900px) {
+            .nav-links,
+            .nav-cta.desktop {
+                display: none;
+            }
+            .burger {
+                display: flex;
+            }
+            .mobile-menu {
+                display: flex;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            .advantages-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+            .faq-side-card {
+                position: static;
+            }
+            .hero-stats {
+                gap: 22px;
+            }
+            .hero-stat-val {
+                font-size: 22px;
+            }
+            .hero h1 {
+                font-size: clamp(28px, 8vw, 44px);
+            }
+        }
+
+        @media (max-width: 500px) {
+            .advantages-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+                align-items: center;
+            }
+            .btn {
+                width: 100%;
+                justify-content: center;
+                text-align: center;
+            }
+            .footer-inner {
+                flex-direction: column;
+                gap: 28px;
+            }
+            section {
+                padding: 50px 16px;
+            }
+            .nav {
+                padding: 12px 14px;
+            }
+            .nav.scrolled {
+                padding: 8px 14px;
+            }
+            .hero {
+                padding-top: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Фоновые шары -->
+    <div class="orbs-container">
+        <div class="orb a"></div>
+        <div class="orb b"></div>
+        <div class="orb c"></div>
+    </div>
+
+    <div class="main-wrapper">
+        <!-- Навигация -->
+        <header class="nav" id="navbar">
+            <div class="nav-inner">
+                <a href="#" class="nav-brand">
+                    <div class="nav-logo">А</div>
+                    <div class="nav-brand-text">
+                        <span class="nav-brand-name">Андрей</span>
+                        <span class="nav-brand-sub">Консультант</span>
+                    </div>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#services">Услуги</a></li>
+                    <li><a href="#about">Обо мне</a></li>
+                    <li><a href="#faq">Отзывы?</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+                <a href="https://t.me/morozova_work" class="nav-cta desktop" target="_blank" rel="noopener">Связаться</a>
+                <button class="burger" id="burger" aria-label="Меню">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Мобильное меню -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#services">Услуги</a>
+            <a href="#about">Обо мне</a>
+            <a href="#faq">Отзывы?</a>
+            <a href="#faq">FAQ</a>
+            <a href="https://t.me/morozova_work" class="nav-cta" target="_blank" rel="noopener">Связаться</a>
+        </div>
+
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-badge">
+                <span class="dot"></span> Заместитель глав-менеджера Альфа-Банка
+            </div>
+            <h1>Ваш личный консультант по&nbsp;банковским продуктам</h1>
+            <p class="hero-sub">Меня зовут Андрей, мне 24 года. Помогаю подобрать и оформить банковские продукты, консультирую по финансовым решениям и сопровождаю клиентов на всех этапах — от заявки до подключения.</p>
+            <div class="hero-buttons">
+                <a href="https://t.me/morozova_work" class="btn btn-primary" target="_blank" rel="noopener">Получить консультацию</a>
+                <a href="https://t.me/morozova_work" class="btn btn-ghost" target="_blank" rel="noopener">Написать в Telegram</a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-val">5 лет</div>
+                    <div class="hero-stat-label">опыта</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-val">4</div>
+                    <div class="hero-stat-label">направления</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-val">Оплата</div>
+                    <div class="hero-stat-label">за отзывы</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-val">Онлайн</div>
+                    <div class="hero-stat-label">сопровождение</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Бегущая строка -->
+        <div class="marquee-section">
+            <div class="marquee-track">
+                <span>Дебетовые карты</span>
+                <span>•</span>
+                <span>Регистрация ИП</span>
+                <span>•</span>
+                <span>Расчётный счёт</span>
+                <span>•</span>
+                <span>Отзывы</span>
+                <span>•</span>
+                <span>Консультация</span>
+                <span>•</span>
+                <span>Сопровождение</span>
+                <span>•</span>
+                <span>Финансы</span>
+                <span>•</span>
+                <span>Банки</span>
+                <span>•</span>
+                <span>Дебетовые карты</span>
+                <span>•</span>
+                <span>Регистрация ИП</span>
+                <span>•</span>
+                <span>Расчётный счёт</span>
+                <span>•</span>
+                <span>Отзывы</span>
+                <span>•</span>
+                <span>Консультация</span>
+                <span>•</span>
+                <span>Сопровождение</span>
+                <span>•</span>
+                <span>Финансы</span>
+                <span>•</span>
+                <span>Банки</span>
+            </div>
+        </div>
+
+        <!-- Обо мне -->
+        <section id="about">
+            <div class="about-grid">
+                <div class="about-left reveal">
+                    <span class="section-label">Обо мне</span>
+                    <h2 class="section-title">Финансовый специалист, которому доверяют</h2>
+                    <p class="section-desc">Я сопровождаю клиентов на каждом шаге — от первой консультации до полного оформления продукта. Работаю честно, быстро и с вниманием к вашей ситуации.</p>
+                    <ul class="about-list">
+                        <li>
+                            <span class="icon-check">✓</span>
+                            <span><strong style="color:#f4f4f6;">Опыт в финансовой сфере</strong> — 5 лет практики и сотни довольных клиентов</span>
+                        </li>
+                        <li>
+                            <span class="icon-check">✓</span>
+                            <span><strong style="color:#f4f4f6;">Помощь в выборе продуктов</strong> — подбираю только то, что действительно выгодно</span>
+                        </li>
+                        <li>
+                            <span class="icon-check">✓</span>
+                            <span><strong style="color:#f4f4f6;">Сопровождение оформления</strong> — от заявки до активации, без ошибок</span>
+                        </li>
+                        <li>
+                            <span class="icon-check">✓</span>
+                            <span><strong style="color:#f4f4f6;">Оперативная консультация</strong> — отвечаю быстро, объясняю понятно</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="about-right reveal reveal-delay-2">
+                    <span class="tag">Дополнительный доход</span>
+                    <h3>Плачу за отзывы о банковских продуктах</h3>
+                    <p>В ряде проектов проводится оплачиваемый сбор обратной связи о банковских продуктах. Вы можете получить вознаграждение, просто поделившись своим мнением.</p>
+                    <div class="price-big">2 000–5 000 ₽</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Услуги -->
+        <section id="services">
+            <span class="section-label reveal">Услуги</span>
+            <h2 class="section-title reveal reveal-delay-1">Что я предлагаю</h2>
+            <p class="section-desc reveal reveal-delay-1">Выберите направление — я помогу разобраться и оформить всё правильно.</p>
+            <div class="services-grid">
+                <div class="service-card reveal reveal-delay-1">
+                    <div class="service-icon">💳</div>
+                    <h3>Дебетовые карты</h3>
+                    <p>Подберу и помогу оформить карту с выгодными условиями.</p>
+                    <ul>
+                        <li>Анализ кэшбэка и процентов</li>
+                        <li>Помощь с заявкой</li>
+                        <li>Сопровождение до получения</li>
+                    </ul>
+                    <div class="service-price">2 000–5 000 ₽</div>
+                </div>
+                <div class="service-card reveal reveal-delay-2">
+                    <div class="service-icon">📋</div>
+                    <h3>Регистрация ИП</h3>
+                    <p>Помогу открыть ИП правильно и без ошибок в документах.</p>
+                    <ul>
+                        <li>Подбор системы налогообложения</li>
+                        <li>Подготовка документов</li>
+                        <li>Полное сопровождение</li>
+                    </ul>
+                    <div class="service-price">8 000–19 000 ₽</div>
+                </div>
+                <div class="service-card reveal reveal-delay-3">
+                    <div class="service-icon">🏦</div>
+                    <h3>Расчётный счёт</h3>
+                    <p>Подберу тариф и помогу подключить расчётно-кассовое обслуживание.</p>
+                    <ul>
+                        <li>Сравнение банковских тарифов</li>
+                        <li>Подача заявки</li>
+                        <li>Подключение за 1–3 дня</li>
+                    </ul>
+                    <div class="service-price">4 000–9 500 ₽</div>
+                </div>
+                <div class="service-card reveal reveal-delay-4">
+                    <div class="service-icon">💬</div>
+                    <h3>Оплата за отзывы</h3>
+                    <p>Вознаграждение за участие в исследованиях качества сервиса.</p>
+                    <ul>
+                        <li>Честная обратная связь</li>
+                        <li>Быстрая выплата</li>
+                        <li>Удалённый формат</li>
+                    </ul>
+                    <div class="service-price">Индивидуально</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Преимущества -->
+        <section>
+            <span class="section-label reveal">Преимущества</span>
+            <h2 class="section-title reveal reveal-delay-1">Почему выбирают меня</h2>
+            <div class="advantages-grid">
+                <div class="adv-card reveal reveal-delay-1">
+                    <div class="adv-num">01</div>
+                    <h4>Быстрая консультация</h4>
+                    <p>Отвечаю в Telegram в течение 15–30 минут в рабочее время.</p>
+                </div>
+                <div class="adv-card reveal reveal-delay-2">
+                    <div class="adv-num">02</div>
+                    <h4>Индивидуальный подбор</h4>
+                    <p>Учитываю вашу ситуацию, цели и пожелания при выборе продукта.</p>
+                </div>
+                <div class="adv-card reveal reveal-delay-3">
+                    <div class="adv-num">03</div>
+                    <h4>Понятное сопровождение</h4>
+                    <p>Объясняю сложные условия простым языком, без скрытых пунктов.</p>
+                </div>
+                <div class="adv-card reveal reveal-delay-1">
+                    <div class="adv-num">04</div>
+                    <h4>Современный подход</h4>
+                    <p>Работаю онлайн, все документы — в цифровом формате, без визитов в офис.</p>
+                </div>
+                <div class="adv-card reveal reveal-delay-2">
+                    <div class="adv-num">05</div>
+                    <h4>Онлайн-взаимодействие</h4>
+                    <p>Консультации, оформление и поддержка — полностью удалённо.</p>
+                </div>
+                <div class="adv-card reveal reveal-delay-3">
+                    <div class="adv-num">06</div>
+                    <h4>Поддержка клиентов</h4>
+                    <p>Не бросаю после оформления: помогаю с вопросами и после подключения.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq">
+            <span class="section-label reveal">FAQ</span>
+            <h2 class="section-title reveal reveal-delay-1">Частые вопросы</h2>
+            <div class="faq-grid">
+                <div class="faq-list reveal reveal-delay-1">
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Как происходит консультация?
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Вы пишете мне в Telegram, описываете свою задачу. Я задаю уточняющие вопросы, затем предлагаю оптимальные варианты продуктов или решений. Всё общение — в чате, быстро и удобно.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Какие продукты вы помогаете оформить?
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Я специализируюсь на дебетовых картах с выгодными условиями, регистрации ИП, открытии расчётных счетов для бизнеса, а также помогаю с оплачиваемыми отзывами о банковских продуктах.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Сколько времени занимает оформление?
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Дебетовая карта — обычно 1–3 дня. Регистрация ИП — от 3 до 7 рабочих дней. Расчётный счёт — 1–3 дня после подачи заявки. Точные сроки зависят от банка и вашей ситуации.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Как с вами связаться?
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Основной канал связи — Telegram. Мой ник: @morozova_work. Напишите мне, и я отвечу при первой возможности. Никаких форм и долгих ожиданий.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Вы помогаете после оформления?
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Да, я остаюсь на связи и после завершения оформления. Если возникнут вопросы по использованию продукта, условиям или понадобятся изменения — я помогу.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-side-card reveal reveal-delay-2">
+                    <h3>Остались вопросы?</h3>
+                    <p>Напишите мне в Telegram — отвечаю лично и быстро.</p>
+                    <a href="https://t.me/morozova_work" class="btn btn-primary" target="_blank" rel="noopener">Написать в Telegram</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta-section reveal">
+            <h2>Готовы подобрать своё финансовое решение?</h2>
+            <p>Напишите мне — разберём вашу задачу, подберём продукт и оформим всё под ключ. Первая консультация ни к чему не обязывает.</p>
+            <a href="https://t.me/morozova_work" class="btn btn-primary" target="_blank" rel="noopener">Получить консультацию</a>
+        </section>
+
+        <!-- Футер -->
+        <footer class="footer">
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <span class="name">Андрей</span>
+                    <span class="role">Консультант по банковским продуктам</span>
+                </div>
+                <div class="footer-col">
+                    <h4>Навигация</h4>
+                    <a href="#services">Услуги</a>
+                    <a href="#about">Обо мне</a>
+                    <a href="#faq">FAQ</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <a href="https://t.me/morozova_work" target="_blank" rel="noopener">Telegram</a>
+                    <a href="https://t.me/morozova_work" target="_blank" rel="noopener">@morozova_work</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2026 Андрей. Все права защищены.
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Навигация: изменение фона при скролле
+        const navbar = document.getElementById('navbar');
+        const burger = document.getElementById('burger');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Бургер-меню
+        burger.addEventListener('click', () => {
+            burger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+            document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+        });
+
+        // Закрытие мобильного меню по клику на ссылку
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                burger.classList.remove('active');
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // FAQ аккордеон
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const isOpen = item.classList.contains('open');
+                // Закрыть все
+                faqItems.forEach(i => i.classList.remove('open'));
+                // Открыть текущий, если был закрыт
+                if (!isOpen) {
+                    item.classList.add('open');
+                }
+            });
+        });
+
+        // Reveal-анимация при скролле
+        const revealElements = document.querySelectorAll('.reveal');
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px 0px -60px 0px',
+            threshold: 0.1
+        };
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        revealElements.forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        // Плавный скролл для якорных ссылок (учёт фиксированной шапки)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    const offset = 80;
+                    const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({ top, behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
